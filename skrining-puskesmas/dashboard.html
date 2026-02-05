@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skrining Puskesmas Namorambe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="header header-flex">
+  <div>
+    <h1>Skrining Puskesmas Namorambe</h1>
+    <p id="infoUser" style="margin-top:8px; font-weight:bold;"></p>
+  </div>
+</header>
+
+  <main class="container">
+
+    <!-- MENU -->
+    <section class="card">
+      <div class="menu">
+        <button class="btn primary" data-page="dashboard">Dashboard</button>
+        <button class="btn" data-page="input">Input Skrining</button>
+        <button class="btn" data-page="rekap">Rekap Data</button>
+        <button class="btn" id="btnMenuAkun" data-page="akun">Kelola Akun</button>
+        <button class="btn danger" id="btnLogout">Logout</button>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section class="card page" id="page-dashboard">
+      <h2>Dashboard</h2>
+
+      <div class="stats">
+        <div class="stat-card">
+          <h3>Total Data Skrining</h3>
+          <p id="statTotalData">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Total Akun</h3>
+          <p id="statTotalAkun">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Kesehatan Ibu & Anak</h3>
+          <p id="statK2">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Usia Dewasa & Lansia</h3>
+          <p id="statK3">0</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INPUT -->
+    <section class="card page" id="page-input" style="display:none;">
+      <h2>Input Skrining</h2>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Klaster</label>
+          <select id="klaster">
+            <option value="klaster2">Klaster  (Kesehatan Ibu & Anak)</option>
+            <option value="klaster3">Klaster  (Usia Dewasa & Lansia)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Nama</label>
+          <input type="text" id="nama" placeholder="Nama pasien" />
+        </div>
+
+        <div class="field">
+          <label>NIK</label>
+          <input type="text" id="nik" placeholder="16 digit NIK" />
+        </div>
+
+        <div class="field">
+          <label>Alamat</label>
+          <input type="text" id="alamat" placeholder="Alamat pasien" />
+        </div>
+
+        <div class="field">
+          <label>Umur</label>
+          <input type="number" id="umur" placeholder="Contoh: 25" />
+        </div>
+      </div>
+
+      <hr class="divider"/>
+
+      <div id="skriningFields" class="skrining-wrap"></div>
+
+      <div class="actions">
+        <button class="btn primary" id="btnSimpan">Simpan</button>
+        <button class="btn" id="btnResetForm">Reset Form</button>
+      </div>
+    </section>
+
+    <!-- REKAP -->
+    <section class="card page" id="page-rekap" style="display:none;">
+  <div class="row-between">
+    <div>
+      <h2>Rekap Data Skrining</h2>
+      <p style="margin-top:6px; color:#555;">Cari berdasarkan Nama atau NIK</p>
+    </div>
+
+    <button class="btn danger" id="btnHapusSemua">Hapus Semua</button>
+  </div>
+
+  <div class="search-wrap">
+    <input type="text" id="searchRekap" placeholder="🔍 Ketik Nama / NIK..." />
+    <button class="btn" id="btnClearSearch">Clear</button>
+  </div>
+
+
+      <div class="table-wrap">
+        <table id="tabelData">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Klaster</th>
+              <th>Nama</th>
+              <th>NIK</th>
+              <th>Alamat</th>
+              <th>Umur</th>
+              <th>Detail Skrining</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyData"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- KELOLA AKUN -->
+    <section class="card page" id="page-akun" style="display:none;">
+      <h2>Kelola Akun (Admin)</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Username</th>
+              <th>Role</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyAkun"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <small>© Skrining Puskesmas - NAMORAMBE</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

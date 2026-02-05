@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register - Skrining Puskesmas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="header header-auth">
+  <img src="logo3.png" class="logo-auth" alt="Logo Puskesmas">
+  <div class="header-auth-text">
+    <h1>Login</h1>
+    <p>Skrining Puskesmas Namorambe</p>
+  </div>
+</header>
+
+  <main class="container">
+    <section class="card auth-card">
+      <h2>Daftar</h2>
+
+      <div class="field">
+        <label>Nama</label>
+        <input type="text" id="regNama" placeholder="Nama lengkap">
+      </div>
+
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="regUsername" placeholder="Buat username">
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="regPassword" placeholder="Buat password">
+      </div>
+
+      <div class="field">
+        <label>Role</label>
+        <select id="regRole">
+          <option value="Petugas">Petugas</option>
+          <option value="Admin">Admin</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="btnRegister">Register</button>
+        <a class="btn" href="index.html">Ke Login</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
